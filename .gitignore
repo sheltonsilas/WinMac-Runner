@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Xcode / build output
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.ipa
+Payload/
+
+# XcodeGen-generated (created in CI via `xcodegen generate`)
+swift_space/*.xcodeproj/
+swift_space/Info.plist
+
+# Swift Package Manager
+.swiftpm/
+.build/
