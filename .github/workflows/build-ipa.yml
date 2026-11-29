@@ -52,7 +52,14 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGN_ENTITLEMENTS="" \
             DEVELOPMENT_TEAM="" \
-            ENABLE_USER_SCRIPT_SANDBOXING=NO
+            ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            > build.log 2>&1 || {
+              echo "##[group]Build errors"
+              grep -E '(^|: )(error|fatal error): ' build.log | sort -u | head -60
+              echo "##[endgroup]"
+              exit 1
+            }
+          tail -3 build.log
 
       - name: Package Payload/WinMacrunner.app into an .ipa
         working-directory: swift_space
