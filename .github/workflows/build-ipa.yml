@@ -1,0 +1,65 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: swift_space
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        working-directory: swift_space
+        run: |
+          xcodebuild \
+            -project WinMacrunner.xcodeproj \
+            -scheme WinMacrunner \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        working-directory: swift_space
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/WinMacrunner.app Payload/
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload WinMacrunner-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinMacrunner-unsigned-ipa
+          path: swift_space/WinMacrunner-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish latest unsigned IPA release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: unsigned-latest
+          name: Latest unsigned IPA
+          body: Latest unsigned iOS build from the `main` branch. Sign it with a sideloading tool before installing.
+          prerelease: true
+          make_latest: false
+          files: swift_space/WinMacrunner-unsigned.ipa
+          fail_on_unmatched_files: true
