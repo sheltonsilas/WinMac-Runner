@@ -3,11 +3,26 @@ import SwiftData
 
 struct RunningAppsView: View {
     @Environment(\.modelContext) private var context
-    @Query(filter: #Predicate<AppInstance> { $0.statusRaw == "running" || $0.statusRaw == "loading" || $0.statusRaw == "paused" },
-           sort: \AppInstance.startedAt, order: .reverse)
-    private var activeInstances: [AppInstance]
+    @Query(sort: \AppInstance.startedAt, order: .reverse)
+    private var instances: [AppInstance]
     let instanceManager: AppInstanceManager
     let jitManager: JITManager
+
+    private var activeInstances: [AppInstance] {
+        return instances.filter { instance in
+            switch instance.status {
+            case .loading, .running, .paused:
+                return true
+            case .crashed, .stopped:
+                return false
+            }
+        }
+    }
+
+    init(instanceManager: AppInstanceManager, jitManager: JITManager) {
+        self.instanceManager = instanceManager
+        self.jitManager = jitManager
+    }
 
     var body: some View {
         Group {
