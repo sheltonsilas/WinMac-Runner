@@ -7,15 +7,19 @@ WinMacrunner is a sideload-only iOS app that provides macOS and Windows compatib
 ## Architecture
 
 ### Core Engine
-- **JIT Manager** — Detects JIT availability via MAP_JIT, CS_DEBUGGED (StikJIT), and the upcoming Universal JIT Protocol (TXM/SPTM). Falls back to software interpreter when JIT is unavailable.
-- **Interpreter Engine** — Full x86_64 instruction interpreter with register file, virtual memory, flag computation, and stack operations. Executes instructions one at a time when JIT is not available.
+- **JIT Manager** — Detects JIT availability via MAP_JIT, CS_DEBUGGED (StikJIT), and the Universal JIT Protocol (TXM/SPTM). Falls back to software interpretation when JIT is unavailable.
+- **Interpreter Engine** — A partial x86_64 interpreter: register file, virtual memory, flag computation and stack operations, covering **42 opcodes**. Enough to inspect and step through a binary; not yet enough to run a real application.
 - **Binary Loader** — Identifies binary format (Mach-O vs PE) by reading magic bytes.
 
 ### macOS Compatibility Layer
-- **Mach-O Loader** — Parses 64-bit Mach-O headers, load commands, segments, symbols, and dependencies.
-- **Cocoa API Shim** — 100+ stubs for AppKit/Cocoa APIs (NSWindow→UIWindow, NSView→UIView, NSApplication, CoreGraphics, NSFileManager, etc.).
-- **Dyld Stub** — Dynamic linker emulation: resolves @executable_path, @loader_path, @rpath references and maps 70+ system frameworks to shims.
+- **Mach-O Loader** — Parses 64-bit Mach-O headers, load commands (`LC_SEGMENT_64`, `LC_LOAD_DYLIB`, `LC_RPATH`), segments, symbols, and dependencies.
+- **Cocoa API Shim** — Roughly 100 AppKit/Cocoa API names registered as stubs (NSWindow→UIWindow, NSView→UIView, NSApplication, CoreGraphics, NSFileManager, etc.). These return values; they do not draw.
+- **Dyld Stub** — Dynamic linker emulation: resolves @executable_path, @loader_path, @rpath references and maps **23** system frameworks to shims.
 - **App Bundle Parser** — Reads macOS .app bundle Info.plist, extracts icons from ICNS files, detects architecture.
+
+See [docs/MACOS-COMING-SOON.md](docs/MACOS-COMING-SOON.md) for what still blocks a real
+AppKit app: a full execution engine, the Objective-C runtime, real AppKit behaviour
+and code signing.
 
 ### Windows Compatibility Layer
 - **PE Loader** — Parses PE/COFF headers (PE32 and PE32+), sections, import tables, export tables, and extracts icons.
