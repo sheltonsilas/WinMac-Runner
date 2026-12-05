@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="macOS app support roadmap: what WinMac-Runner already provides and what is still missing before .app bundles can run">
+  <defs>
+    <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b7bb5"/>
+    </marker>
+    <linearGradient id="done" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#06d6a0"/>
+      <stop offset="1" stop-color="#4cc9f0"/>
+    </linearGradient>
+    <linearGradient id="todo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff9f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="520" fill="#0d1424"/>
+  <text x="40" y="46" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#eaf1ff">macOS apps — coming soon</text>
+  <text x="40" y="74" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#8ea4c9">Foundation comes from WinMac-Runner. The execution engine is the part that does not exist yet.</text>
+
+  <rect x="40" y="96" width="490" height="300" rx="14" fill="#101d2b" stroke="#06d6a0" stroke-width="2"/>
+  <rect x="40" y="96" width="490" height="40" rx="14" fill="url(#done)" opacity="0.18"/>
+  <text x="62" y="123" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#7ff0cd">Already in WinMac-Runner</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect x="62" y="152" width="446" height="52" rx="9" fill="#16233a" stroke="#2c4166" stroke-width="1"/>
+    <text x="80" y="174" font-size="14" font-weight="700" fill="#eaf1ff">MachOLoader — 328 lines</text>
+    <text x="80" y="194" font-size="12" fill="#8ea4c9">parses 64-bit Mach-O headers, LC_SEGMENT_64, LC_LOAD_DYLIB, LC_RPATH, symbols</text>
+
+    <rect x="62" y="214" width="446" height="52" rx="9" fill="#16233a" stroke="#2c4166" stroke-width="1"/>
+    <text x="80" y="236" font-size="14" font-weight="700" fill="#eaf1ff">MacOSAppBundle — 163 lines</text>
+    <text x="80" y="256" font-size="12" fill="#8ea4c9">reads Contents/Info.plist, CFBundleExecutable, LSMinimumSystemVersion, ICNS icons</text>
+
+    <rect x="62" y="276" width="446" height="52" rx="9" fill="#16233a" stroke="#2c4166" stroke-width="1"/>
+    <text x="80" y="298" font-size="14" font-weight="700" fill="#eaf1ff">DyldStub — 136 lines</text>
+    <text x="80" y="318" font-size="12" fill="#8ea4c9">resolves @executable_path, @loader_path, @rpath; ~23 frameworks mapped to shims</text>
+
+    <rect x="62" y="338" width="446" height="46" rx="9" fill="#16233a" stroke="#2c4166" stroke-width="1"/>
+    <text x="80" y="360" font-size="14" font-weight="700" fill="#eaf1ff">CocoaAPIShim — 218 lines</text>
+    <text x="80" y="380" font-size="12" fill="#8ea4c9">~100 AppKit / Foundation API names registered as stubs</text>
+  </g>
+
+  <rect x="570" y="96" width="490" height="300" rx="14" fill="#241d10" stroke="#ffd166" stroke-width="2"/>
+  <rect x="570" y="96" width="490" height="40" rx="14" fill="url(#todo)" opacity="0.18"/>
+  <text x="592" y="123" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffe6a8">Still missing before a .app runs</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect x="592" y="152" width="446" height="52" rx="9" fill="#2a2318" stroke="#5a4a28" stroke-width="1"/>
+    <text x="610" y="174" font-size="14" font-weight="700" fill="#ffe6a8">A real execution engine</text>
+    <text x="610" y="194" font-size="12" fill="#c9b48a">the interpreter covers 42 opcodes; a real .app needs the full arm64 set</text>
+
+    <rect x="592" y="214" width="446" height="52" rx="9" fill="#2a2318" stroke="#5a4a28" stroke-width="1"/>
+    <text x="610" y="236" font-size="14" font-weight="700" fill="#ffe6a8">Objective-C runtime</text>
+    <text x="610" y="256" font-size="12" fill="#c9b48a">msgSend, class and method resolution, categories, ARC entry points</text>
+
+    <rect x="592" y="276" width="446" height="52" rx="9" fill="#2a2318" stroke="#5a4a28" stroke-width="1"/>
+    <text x="610" y="298" font-size="14" font-weight="700" fill="#ffe6a8">Real AppKit, not stubs</text>
+    <text x="610" y="318" font-size="12" fill="#c9b48a">NSWindow to UIWindow needs layout, events, menus and a responder chain</text>
+
+    <rect x="592" y="338" width="446" height="46" rx="9" fill="#2a2318" stroke="#5a4a28" stroke-width="1"/>
+    <text x="610" y="360" font-size="14" font-weight="700" fill="#ffe6a8">Code signing and hardened runtime</text>
+    <text x="610" y="380" font-size="12" fill="#c9b48a">macOS binaries expect a valid signature and library validation</text>
+  </g>
+
+  <rect x="40" y="424" width="1020" height="66" rx="12" fill="#16233a" stroke="#33507f" stroke-width="1.5"/>
+  <text x="62" y="450" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#cfe0ff">Why this is a roadmap and not a feature</text>
+  <text x="62" y="472" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#8ea4c9">Windows works because Wine is a complete reimplementation. macOS has no equivalent, so a .app needs its own engine. Track it in WinMac-Runner.</text>
+
+  <g stroke="#5b7bb5" stroke-width="2" fill="none" marker-end="url(#m1)">
+    <path d="M 530 246 L 562 246"/>
+  </g>
+</svg>
